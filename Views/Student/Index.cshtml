@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Student>
+<a href="/Admin/Student/Add" class="btn btn-primary">Create Student</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Họ và tên</th>
+            <th>Ngày sinh</th>
+            <th>Ngành</th>
+            <th>Giới tính</th>
+            <th>Hệ ĐT</th>
+            <th>Địa chỉ</th>
+            <th>Email</th>
+            <th>Hình ảnh</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var s in Model)
+        {
+            <tr>
+                <td>@s.Id</td>
+                <td>@s.Name</td>
+                <td>@s.DateofBirth.ToString("dd/MM/yyyy")</td>
+                    @{
+                        string str = "";
+                        switch (s.Branch)
+                        {
+                            case Branch.IT:
+                                str = "Công nghệ thông tin";
+                                break;
+                            case Branch.BE:
+                                str = "Kỹ thuật phần mềm";
+                                break;
+                            case Branch.CE:
+                                str = "Kỹ thuật máy tính";
+                                break;
+                            case Branch.EE:
+                                str = "Kỹ thuật điện tử - viễn thông";
+                                break;
+                        }
+                    }
+                <td>@str</td>
+                <td>@(s.Gender == Gender.Male ? "Nam" : "Nữ")</td>
+                <td>@(s.IsRegular ? "Chính quy" : "Phi chính quy")</td>
+                <td>@s.Address</td>
+                <td>@s.Email</td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(s.ImageFileName))
+                    {
+                        <img src="~/images/@s.ImageFileName" width="80" alt="Ảnh sinh viên" />
+                    }
+                    else
+                    {
+                        <span>Không có ảnh</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
